@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InternHigh | Find Internships</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="logo.png" />
+</head>
+<body>
+
+  <div class="doodle-background" id="doodleBackground"></div>
+
+  <header class="header">
+    <nav class="navbar">
+      <div class="logo">
+        <img src="logo.png" alt="InternHigh Logo" />
+        <div class="logo-text">Intern<span>High</span></div>
+      </div>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#searchArea" onclick="closeMenu()">Find Internships</a></li>
+        <li><a href="#resultsArea" onclick="closeMenu()">Results</a></li>
+      </ul>
+
+      <div class="nav-buttons">
+        <button class="theme-toggle" onclick="toggleTheme()" id="themeToggle" aria-label="Toggle theme">
+          <span id="themeIcon"></span>
+        </button>
+        <button class="login-btn" onclick="logoutUser()">Logout</button>
+      </div>
+
+      <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    </nav>
+  </header>
+
+  <section class="search-hero">
+    <div>
+      <p class="tagline">Internship Search Dashboard</p>
+      <h1>Find companies that match your goals.</h1>
+      <p>
+        Enter your location, travel distance, major, interest, age and certificate preference.
+        InternHigh will suggest companies you can pitch to.
+      </p>
+    </div>
+  </section>
+
+  <section class="search-layout" id="searchArea">
+
+    <div class="filter-panel">
+      <h2>Your Preferences</h2>
+
+      <form id="internshipSearchForm">
+
+        <label for="studentLocation">Your Location</label>
+        <input
+          type="text"
+          id="studentLocation"
+          placeholder="Example: Dubai Marina, Business Bay, Sharjah"
+          required
+        />
+
+        <label for="distance">Preferred Distance</label>
+        <select id="distance" required>
+          <option value="">Select distance</option>
+          <option value="5">Within 5 km</option>
+          <option value="10">Within 10 km</option>
+          <option value="15">Within 15 km</option>
+          <option value="25">Within 25 km</option>
+          <option value="50">Within 50 km</option>
+          <option value="75">Within 75 km</option>
+          <option value="100">Within 100 km</option>
+        </select>
+
+        <label for="major">Your Major / Field of Study</label>
+        <select id="major" required>
+          <option value="">Select your major</option>
+          <option value="high school">High School / Not Decided Yet</option>
+          <option value="computer science">Computer Science</option>
+          <option value="information technology">Information Technology</option>
+          <option value="software engineering">Software Engineering</option>
+          <option value="data science">Data Science</option>
+          <option value="cybersecurity">Cybersecurity</option>
+          <option value="business">Business</option>
+          <option value="marketing">Marketing</option>
+          <option value="finance">Finance</option>
+          <option value="accounting">Accounting</option>
+          <option value="engineering">Engineering</option>
+          <option value="mechanical engineering">Mechanical Engineering</option>
+          <option value="electrical engineering">Electrical Engineering</option>
+          <option value="design">Design</option>
+          <option value="media">Media</option>
+          <option value="psychology">Psychology</option>
+          <option value="health sciences">Health Sciences</option>
+          <option value="hospitality">Hospitality</option>
+          <option value="logistics">Logistics / Supply Chain</option>
+        </select>
+
+        <label for="interest">What would you like to do?</label>
+        <select id="interest" required>
+          <option value="">Select interest</option>
+          <option value="any interest">Any Interest / Not Sure Yet</option>
+          <option value="web development">Web Development</option>
+          <option value="mobile app development">Mobile App Development</option>
+          <option value="ai">AI / Machine Learning</option>
+          <option value="data analysis">Data Analysis</option>
+          <option value="cybersecurity">Cybersecurity</option>
+          <option value="digital marketing">Digital Marketing</option>
+          <option value="social media">Social Media Management</option>
+          <option value="content">Content Creation</option>
+          <option value="finance">Finance / Accounting</option>
+          <option value="operations">Operations</option>
+          <option value="logistics">Logistics / Supply Chain</option>
+          <option value="design">UI / Graphic Design</option>
+          <option value="sales">Sales / Business Development</option>
+          <option value="customer service">Customer Service</option>
+          <option value="hr">Human Resources</option>
+          <option value="research">Research Assistant</option>
+          <option value="healthcare">Healthcare Support</option>
+          <option value="hospitality">Hospitality / Events</option>
+        </select>
+
+        <label for="age">Your Age</label>
+        <select id="age" required>
+          <option value="">Select your age</option>
+          <option value="15">15</option>
+          <option value="16">16</option>
+          <option value="17">17</option>
+          <option value="18">18</option>
+          <option value="19">19</option>
+          <option value="20">20</option>
+          <option value="21">21</option>
+          <option value="22">22</option>
+          <option value="23">23</option>
+          <option value="24">24</option>
+          <option value="25">25+</option>
+        </select>
+
+        <label for="certificate">Certificate Preference</label>
+        <select id="certificate" required>
+          <option value="">Select certificate preference</option>
+          <option value="completion certificate">Completion Certificate</option>
+          <option value="experience letter">Experience Letter</option>
+          <option value="recommendation letter">Recommendation Letter</option>
+          <option value="training certificate">Training Certificate</option>
+          <option value="any certificate">Any Certificate / Proof of Completion</option>
+        </select>
+
+        <label for="studentName">Your Name</label>
+        <input type="text" id="studentName" placeholder="Enter your full name" required />
+
+        <button type="submit" class="primary-btn full-width">
+          Find Matching Companies
+        </button>
+
+      </form>
+    </div>
+
+    <div class="results-panel" id="resultsArea">
+      <div class="results-header">
+        <div>
+          <h2>Matching Companies</h2>
+          <p id="resultCount">Enter your preferences to see results.</p>
+        </div>
+      </div>
+
+      <div class="company-results" id="companyResults">
+        <div class="empty-state">
+          <h3>Start your search</h3>
+          <p>
+            Fill in your preferences to find suitable internship companies.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="modal" id="companyModal">
+    <div class="modal-box company-modal-box">
+      <button class="close-btn" onclick="closeCompanyModal()">×</button>
+
+      <h2 id="companyName">Company Name</h2>
+      <p id="companyDescription">Company description will appear here.</p>
+
+      <div class="company-info-grid">
+        <div>
+          <span>Industry</span>
+          <strong id="companyIndustry"></strong>
+        </div>
+
+        <div>
+          <span>Distance</span>
+          <strong id="companyDistance"></strong>
+        </div>
+
+        <div>
+          <span>Location</span>
+          <strong id="companyLocation"></strong>
+        </div>
+
+        <div>
+          <span>Age Limit</span>
+          <strong id="companyAgeLimit"></strong>
+        </div>
+
+        <div>
+          <span>Certificate</span>
+          <strong id="companyCertificate"></strong>
+        </div>
+
+        <div>
+          <span>Email</span>
+          <strong id="companyEmail"></strong>
+        </div>
+
+        <div>
+          <span>Phone</span>
+          <strong id="companyPhone"></strong>
+        </div>
+
+        <div>
+          <span>Website</span>
+          <strong id="companyWebsite"></strong>
+        </div>
+      </div>
+
+      <button class="primary-btn full-width" onclick="generatePitchEmail()">
+        Pitch Email in Gmail
+      </button>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InternHigh | Find Internships Near You</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="logo.png" />
+</head>
+<body>
+
+  <div class="doodle-background" id="doodleBackground"></div>
+
+  <header class="header">
+    <nav class="navbar">
+      <div class="logo">
+        <img src="logo.png" alt="InternHigh Logo" />
+        <div class="logo-text">Intern<span>High</span></div>
+      </div>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" onclick="closeMenu()">Home</a></li>
+        <li><a href="#how" onclick="closeMenu()">How It Works</a></li>
+        <li><a href="#features" onclick="closeMenu()">Features</a></li>
+        <li><a href="#about" onclick="closeMenu()">About</a></li>
+      </ul>
+
+      <div class="nav-buttons">
+        <button class="theme-toggle" onclick="toggleTheme()" id="themeToggle" aria-label="Toggle theme">
+          <span id="themeIcon"></span>
+        </button>
+        <button class="login-btn" onclick="openLogin()">Sign In</button>
+        <button class="primary-btn" onclick="openSignup()">Get Started</button>
+      </div>
+
+      <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    </nav>
+  </header>
+
+  <section class="hero tracker-hero" id="home">
+    <div class="hero-content">
+      <p class="tagline">Internship search made easier</p>
+
+      <h1>Track, find and pitch internships near you.</h1>
+
+      <p class="hero-text">
+        InternHigh helps students discover nearby companies, match internships with their major,
+        check age suitability and find internships that provide certificates after completion.
+      </p>
+
+      <div class="hero-buttons">
+        <button class="primary-btn large" onclick="openSignup()">Start Searching</button>
+        <button class="secondary-btn large" onclick="scrollToSection('how')">See How It Works</button>
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <h3>30+</h3>
+          <p>Sample companies</p>
+        </div>
+
+        <div>
+          <h3>15-25+</h3>
+          <p>Age filters</p>
+        </div>
+
+        <div>
+          <h3>1 Click</h3>
+          <p>Gmail pitch</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tracker-preview-card">
+      <div class="tracker-top">
+        <div>
+          <h3>Internship Tracker</h3>
+          <p>Your nearby matches</p>
+        </div>
+
+        <span class="tracker-badge">Live Preview</span>
+      </div>
+
+      <div class="tracker-search-box">
+        <div>
+          <span>Location</span>
+          <strong>Dubai Marina</strong>
+        </div>
+
+        <div>
+          <span>Major</span>
+          <strong>High School / Flexible</strong>
+        </div>
+
+        <div>
+          <span>Certificate</span>
+          <strong>Completion Certificate</strong>
+        </div>
+      </div>
+
+      <div class="mini-company-card">
+        <div class="company-dot"></div>
+        <div>
+          <h4>Junior Code Academy</h4>
+          <p>Coding Education • Ages 15-18</p>
+        </div>
+        <span>Match</span>
+      </div>
+
+      <div class="mini-company-card">
+        <div class="company-dot"></div>
+        <div>
+          <h4>SocialBee Studio</h4>
+          <p>Social Media • Ages 15-20</p>
+        </div>
+        <span>Match</span>
+      </div>
+
+      <div class="tracker-progress">
+        <div class="progress-row">
+          <p>Profile completed</p>
+          <strong>80%</strong>
+        </div>
+
+        <div class="progress-bar">
+          <div></div>
+        </div>
+      </div>
+
+      <button class="card-btn" onclick="openSignup()">Open Tracker</button>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="section-title">
+      <p>Simple Process</p>
+      <h2>How InternHigh Works</h2>
+    </div>
+
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-number">1</div>
+        <h3>Create your account</h3>
+        <p>Sign in and enter your basic internship search details.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">2</div>
+        <h3>Choose preferences</h3>
+        <p>Select your location, distance, major, interest, age and certificate preference.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">3</div>
+        <h3>Find companies</h3>
+        <p>InternHigh shows matching companies based on your selected filters.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">4</div>
+        <h3>Pitch in Gmail</h3>
+        <p>Open Gmail with a ready internship email written for the selected company.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section light-section" id="features">
+    <div class="section-title">
+      <p>Key Features</p>
+      <h2>Everything Students Need</h2>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <h3>Location Search</h3>
+        <p>Find companies close to your preferred work location.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>Major Matching</h3>
+        <p>Match internships with your field of study.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>Age Filter</h3>
+        <p>Check whether the opportunity fits your age range.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>Certificate Filter</h3>
+        <p>Choose opportunities that provide completion certificates or experience letters.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>Company Details</h3>
+        <p>View contact numbers, emails, websites and locations.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>Gmail Pitch</h3>
+        <p>Open Gmail with a professional internship pitch already written.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about" id="about">
+    <div class="about-content">
+      <h2>Built for students who want real opportunities</h2>
+
+      <p>
+        Many students want internships but do not know which companies to contact.
+        InternHigh makes the process easier by helping students find nearby companies,
+        check eligibility and pitch themselves professionally.
+      </p>
+
+      <button class="primary-btn" onclick="openSignup()">Join InternHigh</button>
+    </div>
+  </section>
+
+  <div class="modal" id="authModal">
+    <div class="modal-box">
+      <button class="close-btn" onclick="closeModal()">×</button>
+
+      <h2 id="modalTitle">Sign In</h2>
+      <p id="modalText">Welcome back to InternHigh.</p>
+
+      <form id="authForm">
+        <input type="text" id="nameField" placeholder="Full Name" class="hidden" />
+        <input type="email" id="email" placeholder="Email Address" required />
+        <input type="password" id="password" placeholder="Password" required />
+
+        <button type="submit" class="primary-btn full-width" id="authButton">
+          Sign In
+        </button>
+      </form>
+
+      <p class="switch-text" id="switchText">
+        Don't have an account?
+        <span onclick="openSignup()">Create one</span>
+      </p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>© 2026 InternHigh. All rights reserved.</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
